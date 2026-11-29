@@ -7,6 +7,7 @@
     {
         workTypes.Insert(0, Model.WorkType);
     }
+    var selected = Model.TechnicalSkills?.Select(x => x.TechnicalSkillId).ToList() ?? new List<int>();
 }
 
 <div class="form-card">
@@ -112,6 +113,19 @@
                     <textarea asp-for="Description" class="form-control" rows="5"
                               placeholder="One responsibility per line..." required></textarea>
                     <span asp-validation-for="Description"></span>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Technologies</label>
+                    <div class="status-box d-flex flex-wrap gap-3">
+                        @foreach (var tech in ViewBag.TechnicalSkills)
+                        {
+                            <label class="form-check m-0">
+                                <input type="checkbox" name="selectedTechIds" value="@tech.TechnicalSkillId" class="form-check-input"
+                                @(selected.Contains(tech.TechnicalSkillId) ? "checked" : "") />
+                                <span class="form-check-label">@tech.TechnicalSkillName</span>
+                            </label>
+                        }
+                    </div>
                 </div>
             </div>
         </div>

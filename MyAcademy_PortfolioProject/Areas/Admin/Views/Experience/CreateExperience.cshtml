@@ -112,6 +112,19 @@
                               placeholder="One responsibility per line..." required></textarea>
                     <span asp-validation-for="Description"></span>
                 </div>
+                <div class="col-12">
+                    <label class="form-label">Technologies</label>
+                    <div class="status-box d-flex flex-wrap gap-3">
+                        @foreach (var tech in ViewBag.TechnicalSkills)
+                        {
+                            <label class="form-check m-0">
+                                <input type="checkbox" name="selectedTechIds" value="@tech.TechnicalSkillId" class="form-check-input" />
+                                <span class="form-check-label">@tech.TechnicalSkillName</span>
+                            </label>
+                        }
+                    </div>
+                    <small class="text-secondary">Select the technologies used in this role.</small>
+                </div>
             </div>
         </div>
 

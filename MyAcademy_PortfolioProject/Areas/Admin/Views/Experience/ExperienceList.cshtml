@@ -3,20 +3,21 @@
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
 
-<!-- Top bar: new button -->
+
 <div class="d-flex justify-content-end mb-3">
     <a href="/Admin/Experience/CreateExperience" class="btn-pastel-primary text-decoration-none">
         <i class="bi bi-plus-lg"></i> New Experience
     </a>
 </div>
 
-<!-- List -->
+
 <div class="content-card overflow-hidden">
     <div class="table-responsive">
         <table class="table table-custom">
             <thead>
                 <tr>
                     <th style="width:40%">Position</th>
+                    <th>Technologies</th>
                     <th>Date</th>
                     <th>Work Type</th>
                     <th>Status</th>
@@ -41,6 +42,12 @@
                                     <div class="small text-secondary">@item.CompanyName</div>
                                 </div>
                             </div>
+                        </td>
+                        <td>
+                            @foreach (var tech in item.TechnicalSkills)
+                            {
+                                <span class="tech-tag">@tech.TechnicalSkillName</span>
+                            }
                         </td>
                         <td>
                             <div class="fw-semibold">@item.StartDate.ToString("MM.yyyy") – @(item.EndDate?.ToString("MM.yyyy") ?? "Present")</div>
