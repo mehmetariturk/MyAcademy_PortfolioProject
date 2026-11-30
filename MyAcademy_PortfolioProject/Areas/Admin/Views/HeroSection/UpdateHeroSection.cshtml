@@ -1,0 +1,69 @@
+﻿@model MyAcademy_PortfolioProject.Entities.HeroSection
+@{
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="form-card">
+    <form asp-area="Admin" asp-action="UpdateHeroSection" method="post">
+        <input type="hidden" asp-for="HeroSectionId" />
+
+        <div class="form-card-header">
+            <div class="form-card-icon"><i class="bi bi-house"></i></div>
+            <div>
+                <h5 class="mb-0 fw-bold">Update Hero Section</h5>
+                <small class="text-secondary">Edit the first section visitors see on your portfolio.</small>
+            </div>
+        </div>
+
+        <div class="form-card-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label asp-for="SubTitle" class="form-label">Full Name <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-person"></i>
+                        <input asp-for="SubTitle" class="form-control" required />
+                    </div>
+                    <span asp-validation-for="SubTitle"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Title" class="form-label">Badge Text <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-chat-square-text"></i>
+                        <input asp-for="Title" class="form-control" required />
+                    </div>
+                    <span asp-validation-for="Title"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="ImageUrl" class="form-label">Profile Image</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-image"></i>
+                        <input asp-for="ImageUrl" class="form-control" placeholder="e.g. /images/photo.jpeg" />
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" class="mt-2" style="width:64px;height:64px;object-fit:cover;border-radius:50%;" />
+                    }
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label">Description <span class="req">*</span></label>
+                    <textarea asp-for="Description" class="form-control" rows="3" required></textarea>
+                    <span asp-validation-for="Description"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card-footer">
+            <a asp-area="Admin" asp-action="HeroSectionList" class="btn btn-soft">
+                <i class="bi bi-arrow-left me-1"></i> Cancel
+            </a>
+            <button type="submit" class="btn btn-accent">
+                <i class="bi bi-check2-circle me-1"></i> Save Changes
+            </button>
+        </div>
+    </form>
+</div>
