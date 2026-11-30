@@ -1,32 +1,98 @@
 ﻿@model List<MyAcademy_PortfolioProject.Entities.Message>
+
 @{
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
 
-<div class="container">
-    <br />
-    <table class="table table-bordered">
-        <tr>
-            <th>#</th>
-            <th>Sender</th>
-            <th>Email</th>
-            <th>Subject</th>
-            <th>Date</th>
-            <th>Open Message</th>
-            <th>Delete Message</th>
-        </tr>
+<form method="get" class="d-flex flex-wrap gap-2 mb-3">
+    <input type="text" name="search" value="@ViewBag.Search" class="form-control" style="max-width:320px"
+           placeholder="Search by name, email or subject..." />
+    <select name="sort" class="form-select" style="max-width:200px">
+        <option value="newest">Newest first</option>
+        <option value="oldest" selected="@(ViewBag.Sort == "oldest")">Oldest first</option>
+        <option value="unread" selected="@(ViewBag.Sort == "unread")">Unread first</option>
+    </select>
+    <button type="submit" class="btn-pastel-primary"><i class="bi bi-search"></i> Filter</button>
+    <a href="/Admin/Message/MessageList" class="btn-pastel-outline text-decoration-none">
+        <i class="bi bi-x-lg"></i> Clear
+    </a>
+</form>
 
-        @foreach(var item in Model)
-        {
-            <tr>
-                <td>@item.MessageId</td>
-                <td>@item.NameSurname</td>
-                <td>@item.Email</td>
-                <td>@item.Subject</td>
-                <td>@item.SendDate.ToString("dd MMM yyyy")</td>
-                <td><a href="/Admin/Message/MessageDetail/@item.MessageId" class="btn btn-primary">Open Message</a></td>
-                <td><a href="/Admin/Message/DeleteMessage/@item.MessageId" class="btn btn-danger">Delete Message</a></td>
-            </tr>
-        }
-    </table>
+<div class="content-card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th style="width:30%">Sender</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="company-avatar"><i class="bi bi-person"></i></div>
+                                <div>
+                                    <div class="@(item.IsRead ? "" : "fw-bold")">@item.NameSurname</div>
+                                    <div class="small text-secondary">@item.Email</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="@(item.IsRead ? "" : "fw-bold")">@item.Subject</td>
+                        <td class="small text-secondary">@item.SendDate.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            @if (item.IsRead)
+                            {
+                                <span class="badge-pastel badge-pastel-completed">Read</span>
+                            }
+                            else
+                            {
+                                <span class="badge-pastel badge-pastel-purple">New</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <button type="button" class="btn-icon-action border-0" title="Open"
+                                    data-bs-toggle="modal" data-bs-target="#message-@item.MessageId">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <a href="/Admin/Message/DeleteMessage/@item.MessageId" class="btn-icon-action action-delete btn-delete" title="Delete">
+                                <i class="bi bi-trash3"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>
+
+@foreach (var item in Model)
+{
+    <div class="modal fade" id="message-@item.MessageId" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title mb-0">@item.Subject</h5>
+                        <small class="text-secondary">@item.NameSurname · @item.Email · @item.SendDate.ToString("dd.MM.yyyy HH:mm")</small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" style="white-space: pre-line;">@item.MessageDetail</div>
+                <div class="modal-footer">
+                    <a href="mailto:@item.Email?subject=Re: @item.Subject" class="btn-pastel-outline text-decoration-none">
+                        <i class="bi bi-reply"></i> Reply
+                    </a>
+                    <a href="/Admin/Message/ChangeReadStatus/@item.MessageId" class="btn-pastel-primary text-decoration-none">
+                        @(item.IsRead ? "Mark as unread" : "Mark as read")
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}

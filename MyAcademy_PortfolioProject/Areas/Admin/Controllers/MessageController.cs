@@ -14,26 +14,34 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
             _context = context;
         }
 
-        public IActionResult MessageList()
+        public IActionResult Index()
         {
-            var values = _context.Messages.ToList();
-            return View(values);
-        }
-
-        [HttpGet]
-        public IActionResult CreateMessage()
-        {
-            return View();
-        }
-
-        [HttpPost]
-        public IActionResult CreateMessage(Message message)
-        {
-            message.SendDate = DateTime.Now;
-            message.IsRead = false;
-            _context.Messages.Add(message);
-            _context.SaveChanges();
             return RedirectToAction("MessageList");
+        }
+
+        public IActionResult MessageList(string? search, string? sort)
+        {
+            var values = _context.Messages.AsQueryable();
+
+            // Search
+            if (!string.IsNullOrEmpty(search))
+            {
+                values = values.Where(x => x.NameSurname.Contains(search)
+                                        || x.Email.Contains(search)
+                                        || x.Subject.Contains(search));
+            }
+
+            // Sorting
+            if (sort == "oldest")
+                values = values.OrderBy(x => x.SendDate);
+            else if (sort == "unread")
+                values = values.OrderBy(x => x.IsRead).ThenByDescending(x => x.SendDate);
+            else
+                values = values.OrderByDescending(x => x.SendDate);
+
+            ViewBag.Search = search;
+            ViewBag.Sort = sort;
+            return View(values.ToList());
         }
 
         public IActionResult DeleteMessage(int id)
@@ -41,7 +49,18 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
             var value = _context.Messages.Find(id);
             _context.Messages.Remove(value);
             _context.SaveChanges();
+            TempData["Success"] = "Message deleted successfully";
             return RedirectToAction("MessageList");
         }
+
+        public IActionResult ChangeReadStatus(int id)
+        {
+            var value = _context.Messages.Find(id);
+            value.IsRead = !value.IsRead;
+            _context.SaveChanges();
+            return RedirectToAction("MessageList");
+        }
+
+
     }
 }
