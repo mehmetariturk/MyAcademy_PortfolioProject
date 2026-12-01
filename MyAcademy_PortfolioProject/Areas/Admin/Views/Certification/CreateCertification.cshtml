@@ -1,0 +1,68 @@
+﻿@model MyAcademy_PortfolioProject.Entities.Certification
+@{
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="form-card">
+    <form asp-area="Admin" asp-action="CreateCertification" method="post">
+
+        <div class="form-card-header">
+            <div class="form-card-icon"><i class="bi bi-patch-check"></i></div>
+            <div>
+                <h5 class="mb-0 fw-bold">Create Certification</h5>
+                <small class="text-secondary">Add a new certificate to your portfolio.</small>
+            </div>
+        </div>
+
+        <div class="form-card-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label asp-for="Title" class="form-label">Title <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-card-heading"></i>
+                        <input asp-for="Title" class="form-control" placeholder="e.g. ASP.NET Core MVC Web Development" required />
+                    </div>
+                    <span asp-validation-for="Title"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Description" class="form-label">Issuer <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-building"></i>
+                        <input asp-for="Description" class="form-control" placeholder="e.g. Microsoft Learn" required />
+                    </div>
+                    <span asp-validation-for="Description"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="DateTime" class="form-label">Issue Date <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-calendar3"></i>
+                        <input asp-for="DateTime" type="date" class="form-control" required />
+                    </div>
+                    <span asp-validation-for="DateTime"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="CertificateUrl" class="form-label">Certificate URL</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-link-45deg"></i>
+                        <input asp-for="CertificateUrl" class="form-control" placeholder="e.g. https://learn.microsoft.com/..." />
+                    </div>
+                    <small class="text-secondary">Leave empty to hide the "View Certificate" button.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card-footer">
+            <a asp-area="Admin" asp-action="CertificationList" class="btn btn-soft">
+                <i class="bi bi-arrow-left me-1"></i> Cancel
+            </a>
+            <button type="submit" class="btn btn-accent">
+                <i class="bi bi-check2-circle me-1"></i> Add Certification
+            </button>
+        </div>
+    </form>
+</div>

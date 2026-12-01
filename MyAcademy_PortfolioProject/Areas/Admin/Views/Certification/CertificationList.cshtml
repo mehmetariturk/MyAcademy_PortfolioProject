@@ -1,0 +1,63 @@
+﻿@model List<MyAcademy_PortfolioProject.Entities.Certification>
+
+@{
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="/Admin/Certification/CreateCertification" class="btn-pastel-primary text-decoration-none">
+        <i class="bi bi-plus-lg"></i> New Certification
+    </a>
+</div>
+
+<div class="content-card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th style="width:45%">Certification</th>
+                    <th>Date</th>
+                    <th>Certificate</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="company-avatar"><i class="bi bi-patch-check"></i></div>
+                                <div>
+                                    <div class="fw-semibold">@item.Title</div>
+                                    <div class="small text-secondary">@item.Description</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="small text-secondary">@item.DateTime.ToString("MM.yyyy")</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.CertificateUrl))
+                            {
+                                <a href="@item.CertificateUrl" target="_blank" class="badge-pastel badge-pastel-type text-decoration-none">
+                                    <i class="bi bi-box-arrow-up-right"></i> View
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="badge-pastel badge-pastel-completed">No link</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a href="/Admin/Certification/UpdateCertification/@item.CertificationId" class="btn-icon-action" title="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="/Admin/Certification/DeleteCertification/@item.CertificationId" class="btn-icon-action action-delete btn-delete" title="Delete">
+                                <i class="bi bi-trash3"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
