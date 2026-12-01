@@ -1,13 +1,11 @@
 ﻿@{
     Layout = null;
 
-    // Breadcrumb için route bilgileri (örn: Admin / Deneyimler / DeneyimListesi)
     var area = ViewContext.RouteData.Values["area"]?.ToString();
     var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
     var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
     var pageTitle = ViewData["Title"]?.ToString() ?? action;
 
-    // Aktif menü kontrolü
     string Active(string ctrl) =>
         string.Equals(controller, ctrl, StringComparison.OrdinalIgnoreCase) ? "active" : "";
 }
@@ -16,7 +14,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@pageTitle | Portfolyo Admin</title>
+    <title>@pageTitle | Portfolio Admin</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,9 +22,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-
     @await Component.InvokeAsync("_AdminLayoutStyleComponentPartial")
-
     @await RenderSectionAsync("Styles", required: false)
 </head>
 
@@ -34,10 +30,10 @@
 
     <!-- ==================== SIDEBAR ==================== -->
     <aside id="sidebar-wrapper">
-        <a href="/Admin" class="sidebar-brand">
-            <div class="brand-mark">P</div>
+        <a href="/Admin/Dashboard/Index" class="sidebar-brand">
+            <div class="brand-mark">M</div>
             <div>
-                <div class="fw-bold text-white lh-1" style="font-family: 'Plus Jakarta Sans';">Poyraz.</div>
+                <div class="fw-bold text-white lh-1" style="font-family: 'Plus Jakarta Sans';">Mehmet.</div>
                 <small class="text-white-50" style="font-size: 0.72rem;">Portfolio Admin</small>
             </div>
         </a>
@@ -76,6 +72,7 @@
             <a href="/Admin/Certification/Index" class="sidebar-link @Active("Certification")">
                 <i class="bi bi-patch-check"></i><span>Certifications</span>
             </a>
+
             <div class="nav-group-title">Communication</div>
             <a href="/Admin/Message/Index" class="sidebar-link @Active("Message")">
                 <i class="bi bi-envelope"></i><span>Messages</span>
@@ -86,10 +83,10 @@
         </nav>
 
         <div class="sidebar-user">
-            <div class="user-avatar">MY</div>
+            <div class="user-avatar">MA</div>
             <div class="overflow-hidden">
-                <div class="fw-semibold text-white text-truncate" style="font-size: 0.83rem;">Murat Yücedağ</div>
-                <div style="font-size: 0.7rem; color: #B3BFDF;">Yönetici</div>
+                <div class="fw-semibold text-white text-truncate" style="font-size: 0.83rem;">Mehmet Can Arıtürk</div>
+                <div style="font-size: 0.7rem; color: #B3BFDF;">Administrator</div>
             </div>
         </div>
     </aside>
@@ -102,37 +99,27 @@
         <!-- NAVBAR -->
         <header class="admin-navbar">
             <div class="d-flex align-items-center gap-3">
-                <button type="button" class="nav-icon-btn d-lg-none" onclick="toggleSidebar()" aria-label="Menü">
+                <button type="button" class="nav-icon-btn d-lg-none" onclick="toggleSidebar()" aria-label="Menu">
                     <i class="bi bi-list"></i>
                 </button>
-                <span class="fw-semibold d-none d-sm-inline" style="font-family: 'Plus Jakarta Sans';">Yönetim Paneli</span>
+                <span class="fw-semibold d-none d-sm-inline" style="font-family: 'Plus Jakarta Sans';">Admin Panel</span>
             </div>
 
             <div class="d-flex align-items-center gap-2">
-                <a href="/" target="_blank" class="nav-icon-btn" title="Siteyi Görüntüle">
+                <a href="/" target="_blank" class="nav-icon-btn" title="View Site">
                     <i class="bi bi-box-arrow-up-right"></i>
                 </a>
-                <a href="/Admin/Message/Index" class="nav-icon-btn" title="Mesajlar">
+                <a href="/Admin/Message/Index" class="nav-icon-btn" title="Messages">
                     <i class="bi bi-envelope"></i>
                 </a>
-
-                <div class="dropdown">
-                    <button class="nav-user-btn" data-bs-toggle="dropdown" aria-expanded="false">
-                        <div class="user-avatar">MY</div>
-                        <span class="fw-semibold d-none d-md-inline" style="font-size: 0.85rem;">Murat Yücedağ</span>
-                        <i class="bi bi-chevron-down small text-secondary d-none d-md-inline"></i>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="/Admin/Profile/Index"><i class="bi bi-person-circle"></i> Profilim</a></li>
-                        <li><a class="dropdown-item" href="/Admin/Setting/Index"><i class="bi bi-gear"></i> Ayarlar</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item text-danger" href="/Login/Logout"><i class="bi bi-box-arrow-right"></i> Çıkış Yap</a></li>
-                    </ul>
+                <div class="nav-user-btn">
+                    <div class="user-avatar">MA</div>
+                    <span class="fw-semibold d-none d-md-inline" style="font-size: 0.85rem;">Mehmet Arıtürk</span>
                 </div>
             </div>
         </header>
 
-        <!-- BREADCRUMB / URL -->
+        <!-- BREADCRUMB -->
         <div class="page-header">
             <h1>@pageTitle</h1>
             <nav aria-label="breadcrumb">
@@ -160,57 +147,16 @@
 
         <!-- FOOTER -->
         <footer class="admin-footer">
-            <span>© @DateTime.Now.Year Poyraz. Portfolio Admin — Tüm hakları saklıdır.</span>
+            <span>© @DateTime.Now.Year Mehmet. Portfolio Admin — All rights reserved.</span>
             <span>
-                <a href="/" target="_blank">Siteyi Görüntüle</a>
+                <a href="/" target="_blank">View Site</a>
                 <span class="mx-2">•</span>
                 <span>v1.0</span>
             </span>
         </footer>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-      document.addEventListener("click", function (e) {
-          const btn = e.target.closest(".btn-delete");
-        if (!btn) return;
-            e.preventDefault();
-                Swal.fire({
-                    title: "Are you sure?",
-                    text: "This record will be permanently deleted.",
-                    icon: "warning",
-                    showCancelButton: true,
-                    confirmButtonColor: "#8276D9",
-                    cancelButtonColor: "#8490A5",
-                    confirmButtonText: "Yes, delete it",
-                    cancelButtonText: "Cancel"
-                }).then(function (result) {
-                    if (result.isConfirmed) window.location.href = btn.href;
-                });
-            });
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-    @if (TempData["Success"] != null)
-    {
-        <script>
-            Swal.fire({
-                    position: "center",
-                    icon: "success",
-                    title: "@TempData["Success"]",
-                    showConfirmButton: false,
-                    timer: 1500
-                });
-        </script>
-    }
-    <script>
-        function toggleSidebar() {
-            document.body.classList.toggle("sidebar-open");
-        }
-    </script>
-
+    @await Component.InvokeAsync("_AdminLayoutScriptComponentPartial")
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
-
-
