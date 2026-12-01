@@ -1,0 +1,63 @@
+﻿@model List<MyAcademy_PortfolioProject.Entities.Contact>
+
+@{
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+@if (!Model.Any())
+{
+    <div class="d-flex justify-content-end mb-3">
+        <a href="/Admin/Contact/CreateContact" class="btn-pastel-primary text-decoration-none">
+            <i class="bi bi-plus-lg"></i> New Contact Info
+        </a>
+    </div>
+}
+
+<div class="content-card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th style="width:40%">Contact</th>
+                    <th>Social Links</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="company-avatar"><i class="bi bi-envelope"></i></div>
+                                <div>
+                                    <div class="fw-semibold">@item.Email</div>
+                                    <div class="small text-secondary"><i class="bi bi-geo-alt"></i> @item.Location</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.Linkedin))
+                            {
+                                <a href="@item.Linkedin" target="_blank" class="badge-pastel badge-pastel-type text-decoration-none me-1">
+                                    <i class="bi bi-linkedin"></i> LinkedIn
+                                </a>
+                            }
+                            @if (!string.IsNullOrEmpty(item.Github))
+                            {
+                                <a href="@item.Github" target="_blank" class="badge-pastel badge-pastel-completed text-decoration-none">
+                                    <i class="bi bi-github"></i> GitHub
+                                </a>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a href="/Admin/Contact/UpdateContact/@item.ContactId" class="btn-icon-action" title="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,84 @@
+﻿@model MyAcademy_PortfolioProject.Entities.Contact
+@{
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="form-card">
+    <form asp-area="Admin" asp-action="CreateContact" method="post">
+
+        <div class="form-card-header">
+            <div class="form-card-icon"><i class="bi bi-telephone"></i></div>
+            <div>
+                <h5 class="mb-0 fw-bold">Create Contact Info</h5>
+                <small class="text-secondary">Contact details shown in the contact section, footer and hero.</small>
+            </div>
+        </div>
+
+        <div class="form-card-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label">Email <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-envelope"></i>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="e.g. mehmet@example.com" required />
+                    </div>
+                    <span asp-validation-for="Email"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Location" class="form-label">Location</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-geo-alt"></i>
+                        <input asp-for="Location" class="form-control" placeholder="e.g. Istanbul, Türkiye" />
+                    </div>
+                    <span asp-validation-for="Location"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Linkedin" class="form-label">LinkedIn URL</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-linkedin"></i>
+                        <input asp-for="Linkedin" class="form-control" placeholder="e.g. https://www.linkedin.com/in/username" />
+                    </div>
+                    <span asp-validation-for="Linkedin"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Github" class="form-label">GitHub URL</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-github"></i>
+                        <input asp-for="Github" class="form-control" placeholder="e.g. https://github.com/username" />
+                    </div>
+                    <span asp-validation-for="Github"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label">Description <span class="req">*</span></label>
+                    <textarea asp-for="Description" class="form-control" rows="3"
+                              placeholder="Short text shown above your contact details..." required></textarea>
+                    <span asp-validation-for="Description"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="SubDescription" class="form-label">Response Note</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-clock-history"></i>
+                        <input asp-for="SubDescription" class="form-control" placeholder="e.g. I usually reply within 24 hours." />
+                    </div>
+                    <span asp-validation-for="SubDescription"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card-footer">
+            <a asp-area="Admin" asp-action="ContactList" class="btn btn-soft">
+                <i class="bi bi-arrow-left me-1"></i> Cancel
+            </a>
+            <button type="submit" class="btn btn-accent">
+                <i class="bi bi-check2-circle me-1"></i> Add Contact Info
+            </button>
+        </div>
+    </form>
+</div>
