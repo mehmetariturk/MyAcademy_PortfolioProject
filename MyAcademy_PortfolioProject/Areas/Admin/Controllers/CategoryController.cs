@@ -46,6 +46,12 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
 
         public IActionResult DeleteCategory(int id)
         {
+            if (_context.Projects.Any(x => x.CategoryId == id))
+            {
+                TempData["Error"] = "This category has projects. Move or delete them first.";
+                return RedirectToAction("CategoryList");
+            }
+
             var value = _context.Categories.Find(id);
             _context.Categories.Remove(value);
             _context.SaveChanges();
