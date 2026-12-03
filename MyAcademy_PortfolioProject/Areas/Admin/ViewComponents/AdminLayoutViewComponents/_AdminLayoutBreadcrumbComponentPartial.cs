@@ -2,7 +2,7 @@
 
 namespace MyAcademy_PortfolioProject.Areas.Admin.ViewComponents.AdminLayoutViewComponents
 {
-    public class _AdminLayoutMobileSidebarComponentPartial : ViewComponent
+    public class _AdminLayoutBreadcrumbComponentPartial : ViewComponent
     {
         public IViewComponentResult Invoke()
         {

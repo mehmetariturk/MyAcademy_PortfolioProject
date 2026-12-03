@@ -16,7 +16,7 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
 
         public IActionResult Index()
         {
-            return View();
+            return RedirectToAction("WorkflowList");
         }
 
         public IActionResult WorkflowList()
