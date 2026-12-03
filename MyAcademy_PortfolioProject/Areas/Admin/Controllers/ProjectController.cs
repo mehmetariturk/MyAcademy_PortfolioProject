@@ -90,7 +90,7 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
         }
 
         [HttpPost]
-        public IActionResult UpdateProject(Project project, IFormFile CoverImage)
+        public IActionResult UpdateProject(Project project, IFormFile? CoverImage)
         {
             if (CoverImage != null)
             {
