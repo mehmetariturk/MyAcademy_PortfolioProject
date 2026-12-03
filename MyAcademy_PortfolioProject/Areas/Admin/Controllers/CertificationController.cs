@@ -47,6 +47,10 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
         public IActionResult DeleteCertification(int id)
         {
             var value = _context.Certifications.Find(id);
+            if (value == null)
+            {
+                return RedirectToAction("CertificationList");
+            }
             _context.Certifications.Remove(value);
             _context.SaveChanges();
             TempData["Success"] = "Certification deleted successfully.";

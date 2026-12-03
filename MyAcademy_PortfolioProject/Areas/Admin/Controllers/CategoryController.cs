@@ -53,6 +53,10 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
             }
 
             var value = _context.Categories.Find(id);
+            if (value == null)
+            {
+                return RedirectToAction("CategoryList");
+            }
             _context.Categories.Remove(value);
             _context.SaveChanges();
             TempData["Success"] = "Category deleted successfully";

@@ -53,6 +53,10 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
         public IActionResult DeleteExperience(int id)
         {
             var value = _context.Experiences.Find(id);
+            if (value == null)
+            {
+                return RedirectToAction("ExperienceList");
+            }
             _context.Experiences.Remove(value);
             _context.SaveChanges();
             TempData["Success"] = "Experience deleted successfully";

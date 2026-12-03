@@ -47,6 +47,10 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
         public IActionResult DeleteMessage(int id)
         {
             var value = _context.Messages.Find(id);
+            if (value == null)
+            {
+                return RedirectToAction("MessageList");
+            }
             _context.Messages.Remove(value);
             _context.SaveChanges();
             TempData["Success"] = "Message deleted successfully";
@@ -56,6 +60,10 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
         public IActionResult ChangeReadStatus(int id)
         {
             var value = _context.Messages.Find(id);
+            if (value == null)
+            {
+                return RedirectToAction("MessageList");
+            }
             value.IsRead = !value.IsRead;
             _context.SaveChanges();
             return RedirectToAction("MessageList");

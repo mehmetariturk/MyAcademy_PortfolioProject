@@ -75,6 +75,10 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
         public IActionResult DeleteProject(int id)
         {
             var value = _context.Projects.Find(id);
+            if (value == null)
+            {
+                return RedirectToAction("ProjectList");
+            }
             _context.Projects.Remove(value);
             _context.SaveChanges();
             TempData["Success"] = "Project deleted successfully";

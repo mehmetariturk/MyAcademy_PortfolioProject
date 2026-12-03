@@ -53,6 +53,10 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
         public IActionResult DeleteSkill(int id)
         {
             var value = _context.Skills.Find(id);
+            if (value == null)
+            {
+                return RedirectToAction("SkillList");
+            }
             _context.Skills.Remove(value);
             _context.SaveChanges();
             TempData["Success"] = "Skill deleted successfully";

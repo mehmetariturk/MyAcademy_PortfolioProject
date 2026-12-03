@@ -55,6 +55,10 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
         public IActionResult DeleteHeroSection(int id)
         {
             var value = _context.HeroSections.Find(id);
+            if (value == null)
+            {
+                return RedirectToAction("HeroSectionList");
+            }
             _context.HeroSections.Remove(value);
             _context.SaveChanges();
             TempData["Success"] = "HeroSection deleted successfully";

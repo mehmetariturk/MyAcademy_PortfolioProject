@@ -47,6 +47,10 @@ namespace MyAcademy_PortfolioProject.Areas.Admin.Controllers
         public IActionResult DeleteWorkflow(int id)
         {
             var value = _context.Workflows.Find(id);
+            if (value == null)
+            {
+                return RedirectToAction("WorkflowList");
+            }
             _context.Workflows.Remove(value);
             _context.SaveChanges();
             TempData["Success"] = "Workflow deleted successfully.";
