@@ -28,13 +28,22 @@
                     <span asp-validation-for="StepOrder"></span>
                 </div>
 
-                <div class="col-md-9">
+                <div class="col-md-5">
                     <label asp-for="Title" class="form-label">Title <span class="req">*</span></label>
                     <div class="input-icon-wrap">
                         <i class="bi bi-card-heading"></i>
                         <input asp-for="Title" class="form-control" required />
                     </div>
                     <span asp-validation-for="Title"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="IconUrl" class="form-label">Icon</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-stars"></i>
+                        <input asp-for="IconUrl" class="form-control" placeholder="e.g. bi bi-lightbulb" />
+                    </div>
+                    <span asp-validation-for="IconUrl"></span>
                 </div>
 
                 <div class="col-12">
