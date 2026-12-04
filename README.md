@@ -22,6 +22,7 @@ A personal portfolio built with ASP.NET Core MVC. The content is stored in SQL S
 C# · .NET 10 · ASP.NET Core MVC · Entity Framework Core 10 · SQL Server · Bootstrap 5 · JavaScript · SweetAlert2
 
 ## Screenshots
+The content shown is sample data.
 
 ### Projects
 ![Projects](docs/screenshots/projects.png)
